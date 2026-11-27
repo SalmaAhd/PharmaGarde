@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : PharmaGarde / MediTrack
+  Fichier : colors.xml
+  Description : Palette de couleurs de l'application
+  Responsable(s) :
+  - Ait Ahmiddouch Salma
+  - El Fatimi Hind
+  - Hibti Yassmine
+-->
+<resources>
+    <color name="colorPrimary">#1E8E5A</color>
+    <color name="colorPrimaryDark">#14633F</color>
+    <color name="colorAccent">#F39C12</color>
+    <color name="background">#F3F8F5</color>
+    <color name="white">#FFFFFF</color>
+    <color name="textPrimary">#1F2933</color>
+    <color name="textSecondary">#616E7C</color>
+    <color name="border">#C9D8CF</color>
+    <color name="overlay">#99000000</color>
+</resources>

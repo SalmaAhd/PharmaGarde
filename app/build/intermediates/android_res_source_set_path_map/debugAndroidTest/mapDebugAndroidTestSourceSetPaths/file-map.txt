@@ -1,0 +1,5 @@
+com.example.pharmagarde.test.app-updated_navigation_xml-0 C:\Users\hp\Downloads\PharmaGarde\app\build\generated\updated_navigation_xml\debugAndroidTest
+com.example.pharmagarde.test.app-packageDebugAndroidTestResources-1 C:\Users\hp\Downloads\PharmaGarde\app\build\intermediates\incremental\debugAndroidTest\packageDebugAndroidTestResources\merged.dir
+com.example.pharmagarde.test.app-packageDebugAndroidTestResources-2 C:\Users\hp\Downloads\PharmaGarde\app\build\intermediates\incremental\debugAndroidTest\packageDebugAndroidTestResources\stripped.dir
+com.example.pharmagarde.test.app-debugAndroidTest-3 C:\Users\hp\Downloads\PharmaGarde\app\build\intermediates\merged_res\debugAndroidTest\mergeDebugAndroidTestResources
+gradleHome-0 C:\Users\hp\.gradle

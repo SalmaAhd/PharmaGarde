@@ -1,0 +1,158 @@
+[
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_item_row.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\item_row.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-xxxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\drawable_bg_map_label.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\drawable\\bg_map_label.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\drawable_ic_pharmacy.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\drawable\\ic_pharmacy.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\menu_popup_reservation.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\menu\\popup_reservation.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-xxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-hdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\drawable_bg_button.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\drawable\\bg_button.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\drawable_bg_list_item.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\drawable\\bg_list_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-xhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_activity_reservation.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\activity_reservation.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_activity_mes_reservations.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\activity_mes_reservations.xml"
+    },
+    {
+        "merged": "com.example.pharmagarde.app-debug-40:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.example.pharmagarde.app-main-42:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.example.pharmagarde.app-debug-40:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.example.pharmagarde.app-main-42:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.example.pharmagarde.app-debug-40:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.pharmagarde.app-main-42:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\drawable_ic_map.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\drawable\\ic_map.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_activity_login.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-mdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\menu_menu_home.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\menu\\menu_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_activity_register.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\activity_register.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\drawable_bg_input.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\drawable\\bg_input.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-xxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.pharmagarde.app-debug-40:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.pharmagarde.app-main-42:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_activity_profil.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\activity_profil.xml"
+    },
+    {
+        "merged": "com.example.pharmagarde.app-debug-40:/layout_activity_main.xml.flat",
+        "source": "com.example.pharmagarde.app-main-42:/layout/activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-mdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_activity_search_medicament.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\activity_search_medicament.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_activity_pharmacie_detail.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\activity_pharmacie_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_activity_home.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\activity_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\drawable_bg_button_outline.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\drawable\\bg_button_outline.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-hdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\mipmap-xhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-debug-40:\\layout_activity_pharmacies_garde.xml.flat",
+        "source": "C:\\Users\\hp\\.gradle\\daemon\\9.6.0\\com.example.pharmagarde.app-main-42:\\layout\\activity_pharmacies_garde.xml"
+    }
+]
