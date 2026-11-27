@@ -1,8 +1,0 @@
-com.example.pharmagarde.app-pngs-0 C:\Users\hp\Downloads\PharmaGarde\app\build\generated\res\pngs\debug
-com.example.pharmagarde.app-updated_navigation_xml-1 C:\Users\hp\Downloads\PharmaGarde\app\build\generated\updated_navigation_xml\debug
-com.example.pharmagarde.app-packageDebugResources-2 C:\Users\hp\Downloads\PharmaGarde\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.example.pharmagarde.app-packageDebugResources-3 C:\Users\hp\Downloads\PharmaGarde\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.example.pharmagarde.app-debug-4 C:\Users\hp\Downloads\PharmaGarde\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.example.pharmagarde.app-debug-5 C:\Users\hp\Downloads\PharmaGarde\app\src\debug\res
-com.example.pharmagarde.app-main-6 C:\Users\hp\Downloads\PharmaGarde\app\src\main\res
-gradleHome-0 C:\Users\hp\.gradle
