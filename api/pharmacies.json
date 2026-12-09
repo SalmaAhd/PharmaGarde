@@ -1,0 +1,194 @@
+{
+  "pharmacies": [
+    {
+      "nom": "Pharmacie Al Amal",
+      "adresse": "12 Bd Zerktouni",
+      "telephone": "0522 00 00 01",
+      "ville": "Casablanca",
+      "horaires": "20h00 - 08h00",
+      "distance": 1.2,
+      "groupe": 0,
+      "latitude": 33.589,
+      "longitude": -7.63
+    },
+    {
+      "nom": "Pharmacie Ibn Sina",
+      "adresse": "45 Rue Ghandi",
+      "telephone": "0522 00 00 02",
+      "ville": "Casablanca",
+      "horaires": "20h00 - 08h00",
+      "distance": 2.8,
+      "groupe": 1,
+      "latitude": 33.565,
+      "longitude": -7.61
+    },
+    {
+      "nom": "Pharmacie Centrale",
+      "adresse": "3 Av. Hassan II",
+      "telephone": "0522 00 00 03",
+      "ville": "Casablanca",
+      "horaires": "24h/24",
+      "distance": 3.5,
+      "groupe": 2,
+      "latitude": 33.5731,
+      "longitude": -7.5898
+    },
+    {
+      "nom": "Pharmacie Anfa (API)",
+      "adresse": "28 Bd d'Anfa",
+      "telephone": "0522 00 00 04",
+      "ville": "Casablanca",
+      "horaires": "24h/24",
+      "distance": 4.2,
+      "groupe": 2,
+      "latitude": 33.595,
+      "longitude": -7.64
+    },
+    {
+      "nom": "Pharmacie Agdal",
+      "adresse": "8 Rue Oued Ziz",
+      "telephone": "0537 00 00 01",
+      "ville": "Rabat",
+      "horaires": "20h00 - 08h00",
+      "distance": 0.9,
+      "groupe": 0,
+      "latitude": 33.99,
+      "longitude": -6.85
+    },
+    {
+      "nom": "Pharmacie Hassan",
+      "adresse": "21 Av. Allal Ben Abdellah",
+      "telephone": "0537 00 00 02",
+      "ville": "Rabat",
+      "horaires": "20h00 - 08h00",
+      "distance": 2.1,
+      "groupe": 1,
+      "latitude": 34.0209,
+      "longitude": -6.8416
+    },
+    {
+      "nom": "Pharmacie Les Orangers",
+      "adresse": "5 Av. de France",
+      "telephone": "0537 00 00 03",
+      "ville": "Rabat",
+      "horaires": "24h/24",
+      "distance": 4.0,
+      "groupe": 2,
+      "latitude": 34.0,
+      "longitude": -6.83
+    },
+    {
+      "nom": "Pharmacie Menara",
+      "adresse": "17 Av. Mohammed VI",
+      "telephone": "0524 00 00 01",
+      "ville": "Marrakech",
+      "horaires": "20h00 - 08h00",
+      "distance": 1.5,
+      "groupe": 0,
+      "latitude": 31.62,
+      "longitude": -8.02
+    },
+    {
+      "nom": "Pharmacie Gueliz",
+      "adresse": "30 Rue de Yougoslavie",
+      "telephone": "0524 00 00 02",
+      "ville": "Marrakech",
+      "horaires": "20h00 - 08h00",
+      "distance": 2.4,
+      "groupe": 1,
+      "latitude": 31.635,
+      "longitude": -8.01
+    },
+    {
+      "nom": "Pharmacie Koutoubia",
+      "adresse": "2 Place de la Koutoubia",
+      "telephone": "0524 00 00 03",
+      "ville": "Marrakech",
+      "horaires": "24h/24",
+      "distance": 3.9,
+      "groupe": 2,
+      "latitude": 31.6295,
+      "longitude": -7.9811
+    },
+    {
+      "nom": "Pharmacie Detroit",
+      "adresse": "9 Bd Pasteur",
+      "telephone": "0539 00 00 01",
+      "ville": "Tanger",
+      "horaires": "20h00 - 08h00",
+      "distance": 1.1,
+      "groupe": 0,
+      "latitude": 35.77,
+      "longitude": -5.81
+    },
+    {
+      "nom": "Pharmacie Iberia",
+      "adresse": "14 Rue de Fes",
+      "telephone": "0539 00 00 02",
+      "ville": "Tanger",
+      "horaires": "20h00 - 08h00",
+      "distance": 2.6,
+      "groupe": 1,
+      "latitude": 35.7595,
+      "longitude": -5.834
+    },
+    {
+      "nom": "Pharmacie Marchan",
+      "adresse": "6 Av. des FAR",
+      "telephone": "0539 00 00 03",
+      "ville": "Tanger",
+      "horaires": "24h/24",
+      "distance": 3.3,
+      "groupe": 2,
+      "latitude": 35.78,
+      "longitude": -5.82
+    }
+  ],
+  "medicaments": [
+    {
+      "nom": "Doliprane 1000 mg",
+      "categorie": "Antidouleur",
+      "disponible": true
+    },
+    {
+      "nom": "Ibuprofene 400 mg",
+      "categorie": "Anti-inflammatoire",
+      "disponible": true
+    },
+    {
+      "nom": "Amoxicilline 500 mg",
+      "categorie": "Antibiotique",
+      "disponible": true
+    },
+    {
+      "nom": "Augmentin 1 g",
+      "categorie": "Antibiotique",
+      "disponible": false
+    },
+    {
+      "nom": "Spasfon",
+      "categorie": "Antispasmodique",
+      "disponible": true
+    },
+    {
+      "nom": "Smecta",
+      "categorie": "Digestif",
+      "disponible": true
+    },
+    {
+      "nom": "Ventoline",
+      "categorie": "Respiratoire",
+      "disponible": false
+    },
+    {
+      "nom": "Vitamine C 500 mg",
+      "categorie": "Vitamine",
+      "disponible": true
+    },
+    {
+      "nom": "Paracetamol 500 mg (API)",
+      "categorie": "Antidouleur",
+      "disponible": true
+    }
+  ]
+}

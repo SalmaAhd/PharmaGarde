@@ -1,7 +1,7 @@
 /*
  * Projet : PharmaGarde / MediTrack
  * Fichier : PharmaciesGardeActivity.java
- * Description : Liste des pharmacies de garde par ville et par date (ListView + ArrayAdapter)
+ * Description : Liste des pharmacies de garde (ListView), chargee depuis l'API dans un thread secondaire avec ProgressBar
  * Responsable(s) :
  * - Ait Ahmiddouch Salma
  * - El Fatimi Hind
@@ -12,6 +12,7 @@ package com.example.pharmagarde;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
@@ -34,6 +35,9 @@ public class PharmaciesGardeActivity extends AppCompatActivity {
     private ArrayAdapter<String> adapter;
     private TextView tvDate;
     private DatabaseHelper db;
+    private View layoutChargement;
+    private View layoutErreur;
+    private TextView tvErreur;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,7 +62,14 @@ public class PharmaciesGardeActivity extends AppCompatActivity {
         listView.setAdapter(adapter);
         listView.setEmptyView(findViewById(R.id.tvEmpty));
 
+        layoutChargement = findViewById(R.id.layoutChargement);
+        layoutErreur = findViewById(R.id.layoutErreur);
+        tvErreur = findViewById(R.id.tvErreur);
+        findViewById(R.id.btnRetry).setOnClickListener(v -> chargerDepuisApi());
+
+        // Affichage immediat des donnees locales, puis mise a jour depuis l'API
         mettreAJourListe();
+        chargerDepuisApi();
 
         btnDate.setOnClickListener(v -> {
             DatePickerDialog dialog = new DatePickerDialog(this,
@@ -82,6 +93,28 @@ public class PharmaciesGardeActivity extends AppCompatActivity {
             intent.putExtra("horaires", p.horaires);
             intent.putExtra("distance", String.valueOf(p.distanceKm));
             startActivity(intent);
+        });
+    }
+
+    /** Lance la synchronisation (thread secondaire) : ProgressBar pendant l'attente, message en cas d'erreur. */
+    private void chargerDepuisApi() {
+        layoutChargement.setVisibility(View.VISIBLE);
+        layoutErreur.setVisibility(View.GONE);
+        ApiClient.synchroniser(this, new ApiClient.Callback() {
+            @Override
+            public void onSucces(int nbPharmacies, int nbMedicaments) {
+                if (isFinishing() || isDestroyed()) return;
+                layoutChargement.setVisibility(View.GONE);
+                mettreAJourListe();
+            }
+
+            @Override
+            public void onErreur(String message) {
+                if (isFinishing() || isDestroyed()) return;
+                layoutChargement.setVisibility(View.GONE);
+                tvErreur.setText(message + "\n" + getString(R.string.err_local_shown));
+                layoutErreur.setVisibility(View.VISIBLE);
+            }
         });
     }
 

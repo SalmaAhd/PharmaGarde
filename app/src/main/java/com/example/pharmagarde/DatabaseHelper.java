@@ -217,6 +217,37 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return liste;
     }
 
+    /** Synchronisation API : remplace toutes les pharmacies par celles recues du serveur. */
+    public void remplacerPharmacies(ArrayList<Pharmacie> liste) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete("pharmacies", null, null);
+            for (Pharmacie p : liste) {
+                ajouterPharmacie(db, p.nom, p.adresse, p.telephone, p.ville, p.horaires,
+                        p.distanceKm, p.groupe);
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    /** Synchronisation API : remplace tous les medicaments par ceux recus du serveur. */
+    public void remplacerMedicaments(ArrayList<Medicament> liste) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete("medicaments", null, null);
+            for (Medicament m : liste) {
+                ajouterMedicament(db, m.nom, m.categorie, m.disponible);
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
     // =========================== Reservations (CRUD) ===========================
 
     /** CREATE : ajoute une reservation pour un utilisateur. */
