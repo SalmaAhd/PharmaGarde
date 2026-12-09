@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : PharmaGarde / MediTrack
+  Fichier : strings_appel.xml
+  Description : Textes de l'etape Intent implicite (appel) et BroadcastReceiver (connexion)
+  Responsable(s) :
+  - Ait Ahmiddouch Salma
+  - El Fatimi Hind
+  - Hibti Yassmine
+-->
+<resources>
+    <string name="btn_call">Appeler la pharmacie</string>
+    <string name="err_no_phone">Aucun numéro de téléphone disponible pour cette pharmacie.</string>
+    <string name="err_no_dialer">Aucune application d’appel trouvée sur ce téléphone.</string>
+    <string name="conn_lost">Connexion internet perdue.</string>
+    <string name="conn_back">Connexion rétablie : mise à jour des données…</string>
+</resources>

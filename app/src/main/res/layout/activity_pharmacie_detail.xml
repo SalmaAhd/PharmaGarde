@@ -2,7 +2,7 @@
 <!--
   Projet : PharmaGarde / MediTrack
   Fichier : activity_pharmacie_detail.xml
-  Description : Interface des details d'une pharmacie (FrameLayout, TableLayout, ImageView)
+  Description : Interface des details d'une pharmacie (FrameLayout, TableLayout, ImageView, bouton Appeler)
   Responsable(s) :
   - Ait Ahmiddouch Salma
   - El Fatimi Hind
@@ -150,11 +150,19 @@
             </TableLayout>
 
             <Button
+                android:id="@+id/btnCall"
+                style="@style/BtnOutline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/btn_call" />
+
+            <Button
                 android:id="@+id/btnReserve"
                 style="@style/BtnPrimary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="10dp"
                 android:text="@string/btn_reserve" />
 
             <Button
