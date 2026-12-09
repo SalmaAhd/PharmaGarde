@@ -37,7 +37,7 @@ public class Outils {
                 .setTitle(R.string.logout_title)
                 .setMessage(R.string.logout_msg)
                 .setPositiveButton(R.string.btn_yes, (dialog, which) -> {
-                    FakeData.currentEmail = "";
+                    Session.currentEmail = "";
                     Intent intent = new Intent(activity, LoginActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     activity.startActivity(intent);

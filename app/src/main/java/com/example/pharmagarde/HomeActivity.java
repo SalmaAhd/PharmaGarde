@@ -38,19 +38,22 @@ public class HomeActivity extends AppCompatActivity {
 
         email = getIntent().getStringExtra("email");
         if (email == null) {
-            email = FakeData.currentEmail;
+            email = Session.currentEmail;
         }
 
         TextView tvWelcome = findViewById(R.id.tvWelcome);
-        tvWelcome.setText(getString(R.string.home_welcome, FakeData.nomUtilisateur(email)));
+        DatabaseHelper db = new DatabaseHelper(this);
+        String[] utilisateur = db.getUtilisateur(email);
+        String nom = (utilisateur != null) ? utilisateur[0] : "";
+        tvWelcome.setText(getString(R.string.home_welcome, nom));
 
         // Spinner + ArrayAdapter (donnees fictives)
         spinnerVille = findViewById(R.id.spinnerVille);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, FakeData.VILLES);
+                android.R.layout.simple_spinner_item, Session.VILLES);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerVille.setAdapter(adapter);
-        spinnerVille.setSelection(FakeData.indexVille(FakeData.currentVilleDefaut));
+        spinnerVille.setSelection(Session.indexVille(Session.currentVilleDefaut));
 
         Button btnPharmacies = findViewById(R.id.btnPharmacies);
         Button btnSearch = findViewById(R.id.btnSearchMed);

@@ -1,7 +1,7 @@
 /*
  * Projet : PharmaGarde / MediTrack
  * Fichier : RegisterActivity.java
- * Description : Ecran d'inscription (creation d'un compte fictif)
+ * Description : Ecran d'inscription (enregistrement du compte dans la base SQLite)
  * Responsable(s) :
  * - Ait Ahmiddouch Salma
  * - El Fatimi Hind
@@ -25,6 +25,7 @@ public class RegisterActivity extends AppCompatActivity {
     private EditText etEmail;
     private EditText etPassword;
     private CheckBox cbTerms;
+    private DatabaseHelper db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +33,7 @@ public class RegisterActivity extends AppCompatActivity {
         setContentView(R.layout.activity_register);
         Outils.configurerToolbar(this, R.string.register_title, true);
 
+        db = new DatabaseHelper(this);
         etName = findViewById(R.id.etName);
         etPhone = findViewById(R.id.etPhone);
         etEmail = findViewById(R.id.etEmail);
@@ -60,7 +62,7 @@ public class RegisterActivity extends AppCompatActivity {
             etPassword.setError(getString(R.string.err_password_short));
             return;
         }
-        if (FakeData.USERS.containsKey(email)) {
+        if (db.emailExiste(email)) {
             etEmail.setError(getString(R.string.err_email_exists));
             return;
         }
@@ -69,7 +71,7 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        FakeData.USERS.put(email, new String[]{password, name, phone, "Casablanca"});
+        db.ajouterUtilisateur(email, password, name, phone, "Casablanca");
         Toast.makeText(this, R.string.msg_account_created, Toast.LENGTH_LONG).show();
 
         // Retour a la connexion avec l'email pre-rempli (putExtra)

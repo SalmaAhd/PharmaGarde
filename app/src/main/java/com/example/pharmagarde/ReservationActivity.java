@@ -1,7 +1,7 @@
 /*
  * Projet : PharmaGarde / MediTrack
  * Fichier : ReservationActivity.java
- * Description : Formulaire de reservation : quantite, date, heure, mode de retrait et confirmation
+ * Description : Formulaire de reservation : creation ou modification d'une reservation (SQLite)
  * Responsable(s) :
  * - Ait Ahmiddouch Salma
  * - El Fatimi Hind
@@ -31,11 +31,13 @@ import java.util.Locale;
 
 public class ReservationActivity extends AppCompatActivity {
 
+    private DatabaseHelper db;
     private Spinner spinnerPharmacie;
     private Spinner spinnerMedicament;
     private EditText etQuantity;
     private TextView tvDate;
     private TextView tvTime;
+    private RadioButton rbPickup;
     private RadioButton rbDelivery;
     private CheckBox cbPrescription;
 
@@ -45,31 +47,40 @@ public class ReservationActivity extends AppCompatActivity {
     private String dateChoisie = null;
     private String heureChoisie = null;
 
+    /** -1 : nouvelle reservation ; sinon identifiant de la reservation a modifier. */
+    private int reservationId = -1;
+    private boolean modeEdition = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_reservation);
-        Outils.configurerToolbar(this, R.string.res_title, true);
 
+        reservationId = getIntent().getIntExtra("reservationId", -1);
+        modeEdition = (reservationId != -1);
+        Outils.configurerToolbar(this, modeEdition ? R.string.res_title_edit : R.string.res_title, true);
+
+        db = new DatabaseHelper(this);
         spinnerPharmacie = findViewById(R.id.spinnerPharmacie);
         spinnerMedicament = findViewById(R.id.spinnerMedicament);
         etQuantity = findViewById(R.id.etQuantity);
         tvDate = findViewById(R.id.tvDate);
         tvTime = findViewById(R.id.tvTime);
+        rbPickup = findViewById(R.id.rbPickup);
         rbDelivery = findViewById(R.id.rbDelivery);
         cbPrescription = findViewById(R.id.cbPrescription);
         Button btnDate = findViewById(R.id.btnPickDate);
         Button btnTime = findViewById(R.id.btnPickTime);
         Button btnConfirm = findViewById(R.id.btnConfirm);
 
-        // ----- Spinners alimentes par des donnees fictives -----
+        // ----- Spinners alimentes par la base de donnees -----
         ArrayList<String> nomsPharmacies = new ArrayList<>();
-        for (Pharmacie p : FakeData.PHARMACIES) {
+        for (Pharmacie p : db.getPharmacies(null)) {
             pharmacies.add(p);
             nomsPharmacies.add(p.nom + " (" + p.ville + ")");
         }
         ArrayList<String> nomsMedicaments = new ArrayList<>();
-        for (Medicament m : FakeData.MEDICAMENTS) {
+        for (Medicament m : db.getMedicaments()) {
             if (m.disponible) {
                 medicaments.add(m);
                 nomsMedicaments.add(m.nom);
@@ -86,23 +97,25 @@ public class ReservationActivity extends AppCompatActivity {
         spinnerMedicament.setAdapter(adapterM);
 
         // ----- Pre-selection a partir des donnees recues (getStringExtra) -----
-        String pharmacieRecue = getIntent().getStringExtra("pharmacie");
-        if (pharmacieRecue != null) {
-            for (int i = 0; i < pharmacies.size(); i++) {
-                if (pharmacies.get(i).nom.equals(pharmacieRecue)) {
-                    spinnerPharmacie.setSelection(i);
-                    break;
+        selectionnerPharmacie(getIntent().getStringExtra("pharmacie"));
+        selectionnerMedicament(getIntent().getStringExtra("medicament"));
+
+        // ----- Mode modification : on charge la reservation depuis la base -----
+        if (modeEdition) {
+            Reservation r = db.getReservation(reservationId);
+            if (r != null) {
+                selectionnerPharmacie(r.pharmacie);
+                selectionnerMedicament(r.medicament);
+                etQuantity.setText(String.valueOf(r.quantite));
+                dateChoisie = r.date;
+                heureChoisie = r.heure;
+                if (r.mode.equals(getString(R.string.rb_delivery))) {
+                    rbDelivery.setChecked(true);
+                } else {
+                    rbPickup.setChecked(true);
                 }
             }
-        }
-        String medicamentRecu = getIntent().getStringExtra("medicament");
-        if (medicamentRecu != null) {
-            for (int i = 0; i < medicaments.size(); i++) {
-                if (medicaments.get(i).nom.equals(medicamentRecu)) {
-                    spinnerMedicament.setSelection(i);
-                    break;
-                }
-            }
+            btnConfirm.setText(R.string.btn_save_changes);
         }
 
         // ----- Restauration apres rotation de l'ecran -----
@@ -112,7 +125,6 @@ public class ReservationActivity extends AppCompatActivity {
         }
         afficherDateHeure();
 
-        // ----- DatePickerDialog -----
         btnDate.setOnClickListener(v -> {
             Calendar c = Calendar.getInstance();
             DatePickerDialog dialog = new DatePickerDialog(this,
@@ -126,7 +138,6 @@ public class ReservationActivity extends AppCompatActivity {
             dialog.show();
         });
 
-        // ----- TimePickerDialog -----
         btnTime.setOnClickListener(v -> {
             Calendar c = Calendar.getInstance();
             TimePickerDialog dialog = new TimePickerDialog(this,
@@ -139,6 +150,26 @@ public class ReservationActivity extends AppCompatActivity {
         });
 
         btnConfirm.setOnClickListener(v -> confirmer());
+    }
+
+    private void selectionnerPharmacie(String nom) {
+        if (nom == null) return;
+        for (int i = 0; i < pharmacies.size(); i++) {
+            if (pharmacies.get(i).nom.equals(nom)) {
+                spinnerPharmacie.setSelection(i);
+                return;
+            }
+        }
+    }
+
+    private void selectionnerMedicament(String nom) {
+        if (nom == null) return;
+        for (int i = 0; i < medicaments.size(); i++) {
+            if (medicaments.get(i).nom.equals(nom)) {
+                spinnerMedicament.setSelection(i);
+                return;
+            }
+        }
     }
 
     private void afficherDateHeure() {
@@ -165,6 +196,9 @@ public class ReservationActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.err_date_time, Toast.LENGTH_SHORT).show();
             return;
         }
+        if (pharmacies.isEmpty() || medicaments.isEmpty()) {
+            return;
+        }
 
         final Pharmacie pharmacie = pharmacies.get(spinnerPharmacie.getSelectedItemPosition());
         final Medicament medicament = medicaments.get(spinnerMedicament.getSelectedItemPosition());
@@ -175,19 +209,27 @@ public class ReservationActivity extends AppCompatActivity {
         String resume = getString(R.string.confirm_msg, pharmacie.nom, medicament.nom,
                 String.valueOf(quantiteFinale), dateChoisie, heureChoisie, mode, ordonnance);
 
-        // ----- AlertDialog de confirmation -----
         new AlertDialog.Builder(this)
-                .setTitle(R.string.confirm_title)
+                .setTitle(modeEdition ? R.string.res_title_edit : R.string.confirm_title)
                 .setMessage(resume)
                 .setPositiveButton(R.string.btn_yes, (dialog, which) -> {
-                    FakeData.RESERVATIONS.add(new Reservation(pharmacie.nom, medicament.nom,
-                            quantiteFinale, dateChoisie, heureChoisie, mode,
-                            Reservation.EN_ATTENTE));
-                    Intent intent = new Intent(ReservationActivity.this, MesReservationsActivity.class);
-                    intent.putExtra("confirmation",
-                            getString(R.string.msg_reservation_done, medicament.nom, pharmacie.nom));
-                    startActivity(intent);
-                    finish();
+                    if (modeEdition) {
+                        // UPDATE
+                        db.modifierReservation(reservationId, pharmacie.nom, medicament.nom,
+                                quantiteFinale, dateChoisie, heureChoisie, mode);
+                        Toast.makeText(this, R.string.msg_reservation_updated, Toast.LENGTH_SHORT).show();
+                        finish();
+                    } else {
+                        // CREATE
+                        db.ajouterReservation(Session.currentEmail, new Reservation(0, pharmacie.nom,
+                                medicament.nom, quantiteFinale, dateChoisie, heureChoisie, mode,
+                                Reservation.EN_ATTENTE));
+                        Intent intent = new Intent(ReservationActivity.this, MesReservationsActivity.class);
+                        intent.putExtra("confirmation",
+                                getString(R.string.msg_reservation_done, medicament.nom, pharmacie.nom));
+                        startActivity(intent);
+                        finish();
+                    }
                 })
                 .setNegativeButton(R.string.btn_no, null)
                 .show();

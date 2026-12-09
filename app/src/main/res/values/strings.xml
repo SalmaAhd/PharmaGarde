@@ -88,6 +88,10 @@
 
     <!-- Réservation -->
     <string name="res_title">Réservation</string>
+    <string name="res_title_edit">Modifier la réservation</string>
+    <string name="btn_save_changes">Enregistrer les modifications</string>
+    <string name="msg_reservation_updated">Réservation modifiée</string>
+    <string name="popup_edit">Modifier la réservation</string>
     <string name="label_pharmacy">Pharmacie</string>
     <string name="label_medicine">Médicament</string>
     <string name="hint_quantity">Quantité</string>

@@ -25,16 +25,18 @@ public class ProfilActivity extends AppCompatActivity {
     private EditText etPhone;
     private Spinner spinnerVille;
     private String email;
+    private DatabaseHelper db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profil);
         Outils.configurerToolbar(this, R.string.profile_title, true);
+        db = new DatabaseHelper(this);
 
         email = getIntent().getStringExtra("email");
         if (email == null) {
-            email = FakeData.currentEmail;
+            email = Session.currentEmail;
         }
 
         etName = findViewById(R.id.etName);
@@ -45,26 +47,23 @@ public class ProfilActivity extends AppCompatActivity {
         Button btnLogout = findViewById(R.id.btnLogout);
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, FakeData.VILLES);
+                android.R.layout.simple_spinner_item, Session.VILLES);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerVille.setAdapter(adapter);
 
-        String[] user = FakeData.USERS.get(email);
+        String[] user = db.getUtilisateur(email);
         tvEmail.setText(getString(R.string.label_email, email));
         if (user != null) {
-            etName.setText(user[1]);
-            etPhone.setText(user[2]);
-            spinnerVille.setSelection(FakeData.indexVille(user[3]));
+            etName.setText(user[0]);
+            etPhone.setText(user[1]);
+            spinnerVille.setSelection(Session.indexVille(user[2]));
         }
 
         btnSave.setOnClickListener(v -> {
-            String[] u = FakeData.USERS.get(email);
-            if (u != null) {
-                u[1] = etName.getText().toString().trim();
-                u[2] = etPhone.getText().toString().trim();
-                u[3] = spinnerVille.getSelectedItem().toString();
-                FakeData.currentVilleDefaut = u[3];
-            }
+            String ville = spinnerVille.getSelectedItem().toString();
+            db.modifierUtilisateur(email, etName.getText().toString().trim(),
+                    etPhone.getText().toString().trim(), ville);
+            Session.currentVilleDefaut = ville;
             Toast.makeText(this, R.string.msg_saved, Toast.LENGTH_SHORT).show();
         });
 

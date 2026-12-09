@@ -33,17 +33,19 @@ public class PharmaciesGardeActivity extends AppCompatActivity {
     private final ArrayList<String> items = new ArrayList<>();
     private ArrayAdapter<String> adapter;
     private TextView tvDate;
+    private DatabaseHelper db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pharmacies_garde);
         Outils.configurerToolbar(this, R.string.pharm_title, true);
+        db = new DatabaseHelper(this);
 
         // Ville recue depuis l'accueil (getStringExtra)
         ville = getIntent().getStringExtra("ville");
         if (ville == null) {
-            ville = FakeData.currentVilleDefaut;
+            ville = Session.currentVilleDefaut;
         }
 
         TextView tvVille = findViewById(R.id.tvVille);
@@ -89,7 +91,7 @@ public class PharmaciesGardeActivity extends AppCompatActivity {
         items.clear();
 
         int groupeDuJour = calendrier.get(Calendar.DAY_OF_YEAR) % 2;
-        for (Pharmacie p : FakeData.PHARMACIES) {
+        for (Pharmacie p : db.getPharmacies(ville)) {
             boolean memeVille = p.ville.equals(ville);
             boolean deGarde = (p.groupe == 2) || (p.groupe == groupeDuJour);
             if (memeVille && deGarde) {

@@ -2,7 +2,7 @@
 <!--
   Projet : PharmaGarde / MediTrack
   Fichier : popup_reservation.xml
-  Description : PopupMenu d'une reservation (details, annulation)
+  Description : PopupMenu d'une reservation (details, modification, annulation)
   Responsable(s) :
   - Ait Ahmiddouch Salma
   - El Fatimi Hind
@@ -12,6 +12,9 @@
     <item
         android:id="@+id/action_details"
         android:title="@string/popup_details" />
+    <item
+        android:id="@+id/action_edit"
+        android:title="@string/popup_edit" />
     <item
         android:id="@+id/action_cancel"
         android:title="@string/popup_cancel" />

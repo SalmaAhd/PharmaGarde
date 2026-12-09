@@ -1,7 +1,7 @@
 /*
  * Projet : PharmaGarde / MediTrack
  * Fichier : LoginActivity.java
- * Description : Ecran de connexion (email et mot de passe fictifs)
+ * Description : Ecran de connexion (verification dans la base SQLite)
  * Responsable(s) :
  * - Ait Ahmiddouch Salma
  * - El Fatimi Hind
@@ -22,12 +22,14 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText etEmail;
     private EditText etPassword;
+    private DatabaseHelper db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+        db = new DatabaseHelper(this);
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         Button btnLogin = findViewById(R.id.btnLogin);
@@ -54,14 +56,14 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        String[] user = FakeData.USERS.get(email);
-        if (user == null || !user[0].equals(password)) {
+        String[] user = db.verifierConnexion(email, password);
+        if (user == null) {
             Toast.makeText(this, R.string.err_credentials, Toast.LENGTH_SHORT).show();
             return;
         }
 
-        FakeData.currentEmail = email;
-        FakeData.currentVilleDefaut = user[3];
+        Session.currentEmail = email;
+        Session.currentVilleDefaut = user[2];
 
         Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
         intent.putExtra("email", email);

@@ -30,12 +30,14 @@ public class SearchMedicamentActivity extends AppCompatActivity {
     private final ArrayList<Medicament> medicamentsAffiches = new ArrayList<>();
     private final ArrayList<String> items = new ArrayList<>();
     private ArrayAdapter<String> adapter;
+    private DatabaseHelper db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_medicament);
         Outils.configurerToolbar(this, R.string.search_title, true);
+        db = new DatabaseHelper(this);
 
         etSearch = findViewById(R.id.etSearch);
         cbAvailable = findViewById(R.id.cbAvailableOnly);
@@ -69,7 +71,7 @@ public class SearchMedicamentActivity extends AppCompatActivity {
 
         medicamentsAffiches.clear();
         items.clear();
-        for (Medicament m : FakeData.MEDICAMENTS) {
+        for (Medicament m : db.getMedicaments()) {
             if (!m.nom.toLowerCase().contains(recherche)) continue;
             if (seulementDisponibles && !m.disponible) continue;
             medicamentsAffiches.add(m);
