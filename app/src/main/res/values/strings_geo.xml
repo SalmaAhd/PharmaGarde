@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : PharmaGarde / MediTrack
+  Fichier : strings_geo.xml
+  Description : Textes de l'etape geolocalisation
+  Responsable(s) :
+  - Ait Ahmiddouch Salma
+  - El Fatimi Hind
+  - Hibti Yassmine
+-->
+<resources>
+    <string name="btn_locate">Pharmacies proches de moi</string>
+    <string name="loc_hint">Appuyez sur le bouton pour trier les pharmacies par distance.</string>
+    <string name="loc_searching">Recherche de votre position…</string>
+    <string name="loc_found">Position : %1$.4f, %2$.4f. Pharmacies triées par distance.</string>
+    <string name="loc_permission_denied">Permission de localisation refusée. Autorisez-la pour voir les pharmacies proches.</string>
+    <string name="loc_disabled">La localisation est désactivée sur le téléphone.</string>
+    <string name="loc_timeout">Position introuvable pour le moment. Réessayez.</string>
+</resources>

@@ -27,7 +27,7 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "pharmagarde.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
 
     public DatabaseHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
@@ -40,7 +40,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("CREATE TABLE users (email TEXT PRIMARY KEY, password TEXT NOT NULL, "
                 + "nom TEXT NOT NULL, telephone TEXT, ville TEXT)");
         db.execSQL("CREATE TABLE pharmacies (id INTEGER PRIMARY KEY AUTOINCREMENT, nom TEXT, "
-                + "adresse TEXT, telephone TEXT, ville TEXT, horaires TEXT, distance REAL, groupe INTEGER)");
+                + "adresse TEXT, telephone TEXT, ville TEXT, horaires TEXT, distance REAL, groupe INTEGER, "
+                + "latitude REAL, longitude REAL)");
         db.execSQL("CREATE TABLE medicaments (id INTEGER PRIMARY KEY AUTOINCREMENT, nom TEXT, "
                 + "categorie TEXT, disponible INTEGER)");
         db.execSQL("CREATE TABLE reservations (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, "
@@ -49,31 +50,31 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         remplirDonneesInitiales(db);
     }
 
+    /** Version 2 : ajout des coordonnees GPS des pharmacies, sans perdre les utilisateurs ni les reservations. */
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS users");
-        db.execSQL("DROP TABLE IF EXISTS pharmacies");
-        db.execSQL("DROP TABLE IF EXISTS medicaments");
-        db.execSQL("DROP TABLE IF EXISTS reservations");
-        onCreate(db);
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE pharmacies ADD COLUMN latitude REAL");
+            db.execSQL("ALTER TABLE pharmacies ADD COLUMN longitude REAL");
+        }
     }
 
     private void remplirDonneesInitiales(SQLiteDatabase db) {
-        ajouterPharmacie(db, "Pharmacie Al Amal", "12 Bd Zerktouni", "0522 00 00 01", "Casablanca", "20h00 - 08h00", 1.2, 0);
-        ajouterPharmacie(db, "Pharmacie Ibn Sina", "45 Rue Ghandi", "0522 00 00 02", "Casablanca", "20h00 - 08h00", 2.8, 1);
-        ajouterPharmacie(db, "Pharmacie Centrale", "3 Av. Hassan II", "0522 00 00 03", "Casablanca", "24h/24", 3.5, 2);
+        ajouterPharmacie(db, "Pharmacie Al Amal", "12 Bd Zerktouni", "0522 00 00 01", "Casablanca", "20h00 - 08h00", 1.2, 0, 33.589, -7.63);
+        ajouterPharmacie(db, "Pharmacie Ibn Sina", "45 Rue Ghandi", "0522 00 00 02", "Casablanca", "20h00 - 08h00", 2.8, 1, 33.565, -7.61);
+        ajouterPharmacie(db, "Pharmacie Centrale", "3 Av. Hassan II", "0522 00 00 03", "Casablanca", "24h/24", 3.5, 2, 33.5731, -7.5898);
 
-        ajouterPharmacie(db, "Pharmacie Agdal", "8 Rue Oued Ziz", "0537 00 00 01", "Rabat", "20h00 - 08h00", 0.9, 0);
-        ajouterPharmacie(db, "Pharmacie Hassan", "21 Av. Allal Ben Abdellah", "0537 00 00 02", "Rabat", "20h00 - 08h00", 2.1, 1);
-        ajouterPharmacie(db, "Pharmacie Les Orangers", "5 Av. de France", "0537 00 00 03", "Rabat", "24h/24", 4.0, 2);
+        ajouterPharmacie(db, "Pharmacie Agdal", "8 Rue Oued Ziz", "0537 00 00 01", "Rabat", "20h00 - 08h00", 0.9, 0, 33.99, -6.85);
+        ajouterPharmacie(db, "Pharmacie Hassan", "21 Av. Allal Ben Abdellah", "0537 00 00 02", "Rabat", "20h00 - 08h00", 2.1, 1, 34.0209, -6.8416);
+        ajouterPharmacie(db, "Pharmacie Les Orangers", "5 Av. de France", "0537 00 00 03", "Rabat", "24h/24", 4.0, 2, 34.0, -6.83);
 
-        ajouterPharmacie(db, "Pharmacie Menara", "17 Av. Mohammed VI", "0524 00 00 01", "Marrakech", "20h00 - 08h00", 1.5, 0);
-        ajouterPharmacie(db, "Pharmacie Gueliz", "30 Rue de Yougoslavie", "0524 00 00 02", "Marrakech", "20h00 - 08h00", 2.4, 1);
-        ajouterPharmacie(db, "Pharmacie Koutoubia", "2 Place de la Koutoubia", "0524 00 00 03", "Marrakech", "24h/24", 3.9, 2);
+        ajouterPharmacie(db, "Pharmacie Menara", "17 Av. Mohammed VI", "0524 00 00 01", "Marrakech", "20h00 - 08h00", 1.5, 0, 31.62, -8.02);
+        ajouterPharmacie(db, "Pharmacie Gueliz", "30 Rue de Yougoslavie", "0524 00 00 02", "Marrakech", "20h00 - 08h00", 2.4, 1, 31.635, -8.01);
+        ajouterPharmacie(db, "Pharmacie Koutoubia", "2 Place de la Koutoubia", "0524 00 00 03", "Marrakech", "24h/24", 3.9, 2, 31.6295, -7.9811);
 
-        ajouterPharmacie(db, "Pharmacie Detroit", "9 Bd Pasteur", "0539 00 00 01", "Tanger", "20h00 - 08h00", 1.1, 0);
-        ajouterPharmacie(db, "Pharmacie Iberia", "14 Rue de Fes", "0539 00 00 02", "Tanger", "20h00 - 08h00", 2.6, 1);
-        ajouterPharmacie(db, "Pharmacie Marchan", "6 Av. des FAR", "0539 00 00 03", "Tanger", "24h/24", 3.3, 2);
+        ajouterPharmacie(db, "Pharmacie Detroit", "9 Bd Pasteur", "0539 00 00 01", "Tanger", "20h00 - 08h00", 1.1, 0, 35.77, -5.81);
+        ajouterPharmacie(db, "Pharmacie Iberia", "14 Rue de Fes", "0539 00 00 02", "Tanger", "20h00 - 08h00", 2.6, 1, 35.7595, -5.834);
+        ajouterPharmacie(db, "Pharmacie Marchan", "6 Av. des FAR", "0539 00 00 03", "Tanger", "24h/24", 3.3, 2, 35.78, -5.82);
 
         ajouterMedicament(db, "Doliprane 1000 mg", "Antidouleur", true);
         ajouterMedicament(db, "Ibuprofene 400 mg", "Anti-inflammatoire", true);
@@ -95,7 +96,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     private void ajouterPharmacie(SQLiteDatabase db, String nom, String adresse, String tel,
-                                  String ville, String horaires, double distance, int groupe) {
+                                  String ville, String horaires, double distance, int groupe,
+                                  double latitude, double longitude) {
         ContentValues v = new ContentValues();
         v.put("nom", nom);
         v.put("adresse", adresse);
@@ -104,6 +106,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         v.put("horaires", horaires);
         v.put("distance", distance);
         v.put("groupe", groupe);
+        v.put("latitude", latitude);
+        v.put("longitude", longitude);
         db.insert("pharmacies", null, v);
     }
 
@@ -190,7 +194,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     /** Liste des pharmacies d'une ville (ou de toutes les villes si ville == null). */
     public ArrayList<Pharmacie> getPharmacies(String ville) {
         ArrayList<Pharmacie> liste = new ArrayList<>();
-        String sql = "SELECT nom, adresse, telephone, ville, horaires, distance, groupe FROM pharmacies";
+        String sql = "SELECT nom, adresse, telephone, ville, horaires, distance, groupe, latitude, longitude FROM pharmacies";
         String[] args = null;
         if (ville != null) {
             sql += " WHERE ville = ?";
@@ -200,7 +204,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         Cursor c = getReadableDatabase().rawQuery(sql, args);
         while (c.moveToNext()) {
             liste.add(new Pharmacie(c.getString(0), c.getString(1), c.getString(2), c.getString(3),
-                    c.getString(4), c.getDouble(5), c.getInt(6)));
+                    c.getString(4), c.getDouble(5), c.getInt(6), c.getDouble(7), c.getDouble(8)));
         }
         c.close();
         return liste;
@@ -225,7 +229,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             db.delete("pharmacies", null, null);
             for (Pharmacie p : liste) {
                 ajouterPharmacie(db, p.nom, p.adresse, p.telephone, p.ville, p.horaires,
-                        p.distanceKm, p.groupe);
+                        p.distanceKm, p.groupe, p.latitude, p.longitude);
             }
             db.setTransactionSuccessful();
         } finally {

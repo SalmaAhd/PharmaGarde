@@ -50,8 +50,24 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="8dp"
             android:text="@string/btn_pick_date" />
+
+        <Button
+            android:id="@+id/btnLocate"
+            style="@style/BtnPrimary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_locate" />
+
+        <TextView
+            android:id="@+id/tvPosition"
+            style="@style/BodyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/loc_hint" />
 
         <LinearLayout
             android:id="@+id/layoutChargement"

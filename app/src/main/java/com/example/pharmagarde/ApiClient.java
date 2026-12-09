@@ -168,7 +168,9 @@ public class ApiClient {
                     o.getString("ville"),
                     o.getString("horaires"),
                     o.getDouble("distance"),
-                    o.getInt("groupe")));
+                    o.getInt("groupe"),
+                    o.optDouble("latitude", 0),
+                    o.optDouble("longitude", 0)));
         }
         return liste;
     }
