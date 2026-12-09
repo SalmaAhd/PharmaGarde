@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Projet : PharmaGarde / MediTrack
+  Fichier : strings_api.xml
+  Description : Textes de l'etape API REST (chargement et erreurs de connexion)
+  Responsable(s) :
+  - Ait Ahmiddouch Salma
+  - El Fatimi Hind
+  - Hibti Yassmine
+-->
+<resources>
+    <string name="loading_api">Chargement des données en ligne…</string>
+    <string name="btn_retry">Réessayer</string>
+    <string name="err_no_network">Pas de connexion internet.</string>
+    <string name="err_timeout">Le serveur met trop de temps à répondre (délai dépassé).</string>
+    <string name="err_network">Impossible de joindre le serveur.</string>
+    <string name="err_http">Le serveur a répondu avec une erreur (code %1$d).</string>
+    <string name="err_json">Les données reçues sont invalides (JSON incorrect).</string>
+    <string name="err_local_shown">Les données enregistrées sur le téléphone sont affichées.</string>
+</resources>
