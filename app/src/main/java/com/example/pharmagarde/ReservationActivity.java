@@ -1,7 +1,7 @@
 /*
  * Projet : PharmaGarde / MediTrack
  * Fichier : ReservationActivity.java
- * Description : Formulaire de reservation : creation ou modification d'une reservation (SQLite)
+ * Description : Formulaire de reservation (validation quantite, date et heure) : creation ou modification (SQLite)
  * Responsable(s) :
  * - Ait Ahmiddouch Salma
  * - El Fatimi Hind
@@ -182,18 +182,17 @@ public class ReservationActivity extends AppCompatActivity {
     }
 
     private void confirmer() {
-        int quantite;
-        try {
-            quantite = Integer.parseInt(etQuantity.getText().toString().trim());
-        } catch (NumberFormatException e) {
-            quantite = 0;
-        }
-        if (quantite <= 0) {
-            etQuantity.setError(getString(R.string.err_quantity));
+        int quantite = Validation.quantite(etQuantity.getText().toString());
+        if (quantite == 0) {
+            etQuantity.setError(getString(R.string.err_quantity_range));
             return;
         }
         if (dateChoisie == null || heureChoisie == null) {
             Toast.makeText(this, R.string.err_date_time, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!Validation.dateHeureFuture(dateChoisie, heureChoisie, System.currentTimeMillis())) {
+            Toast.makeText(this, R.string.err_date_past, Toast.LENGTH_LONG).show();
             return;
         }
         if (pharmacies.isEmpty() || medicaments.isEmpty()) {

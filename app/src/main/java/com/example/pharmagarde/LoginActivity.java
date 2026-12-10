@@ -1,7 +1,7 @@
 /*
  * Projet : PharmaGarde / MediTrack
  * Fichier : LoginActivity.java
- * Description : Ecran de connexion (verification dans la base SQLite)
+ * Description : Ecran de connexion (validation de la saisie, verification dans la base SQLite)
  * Responsable(s) :
  * - Ait Ahmiddouch Salma
  * - El Fatimi Hind
@@ -53,6 +53,10 @@ public class LoginActivity extends AppCompatActivity {
 
         if (email.isEmpty() || password.isEmpty()) {
             Toast.makeText(this, R.string.err_empty, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!Validation.emailValide(email)) {
+            etEmail.setError(getString(R.string.err_email_format));
             return;
         }
 

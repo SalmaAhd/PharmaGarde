@@ -7,7 +7,7 @@
  * - El Fatimi Hind
  * - Hibti Yassmine
  */
-package com.example.pharmagarde;
+        package com.example.pharmagarde;
 
 import android.app.Activity;
 import android.content.Intent;

@@ -1,13 +1,13 @@
-/*
+ /*
  * Projet : PharmaGarde / MediTrack
  * Fichier : RegisterActivity.java
- * Description : Ecran d'inscription (enregistrement du compte dans la base SQLite)
+ * Description : Ecran d'inscription (validation des saisies, enregistrement du compte dans SQLite)
  * Responsable(s) :
  * - Ait Ahmiddouch Salma
  * - El Fatimi Hind
  * - Hibti Yassmine
  */
-package com.example.pharmagarde;
+        package com.example.pharmagarde;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -54,12 +54,20 @@ public class RegisterActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.err_empty, Toast.LENGTH_SHORT).show();
             return;
         }
-        if (!email.contains("@") || !email.contains(".")) {
-            etEmail.setError(getString(R.string.err_email));
+        if (!Validation.nomValide(name)) {
+            etName.setError(getString(R.string.err_name));
             return;
         }
-        if (password.length() < 4) {
-            etPassword.setError(getString(R.string.err_password_short));
+        if (!Validation.telephoneValide(phone)) {
+            etPhone.setError(getString(R.string.err_phone));
+            return;
+        }
+        if (!Validation.emailValide(email)) {
+            etEmail.setError(getString(R.string.err_email_format));
+            return;
+        }
+        if (!Validation.motDePasseValide(password)) {
+            etPassword.setError(getString(R.string.err_password_weak));
             return;
         }
         if (db.emailExiste(email)) {
